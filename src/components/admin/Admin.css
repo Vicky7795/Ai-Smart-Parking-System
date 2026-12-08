@@ -1,0 +1,552 @@
+/* ─── Admin Portal ───────────────────────────────────────────── */
+.admin-dashboard,
+.parking-form-page,
+.slot-drawer-page,
+.slot-manager-page,
+.booking-history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Back Link */
+.pf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: 8px;
+  transition: color var(--transition);
+}
+
+.pf-back:hover {
+  color: var(--primary);
+}
+
+/* Admin Parking Cards Grid / Table */
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-parking-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.admin-parking-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.apc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.apc-info h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+
+.apc-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.apc-location svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.apc-price {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.apc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.apc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apc-stat-value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.apc-stat-value.available { color: var(--slot-empty); }
+.apc-stat-value.occupied  { color: var(--slot-occupied); }
+.apc-stat-value.reserved  { color: var(--slot-reserved); }
+
+.apc-stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.apc-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 420px) {
+  .apc-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Parking Form ───────────────────────────────────────────── */
+.pf-body {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pf-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+.pf-section-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .pf-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.pf-actions {
+  position: sticky;
+  bottom: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  z-index: 20;
+}
+
+.admin-image-preview {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-app);
+  padding: 6px;
+  max-width: 320px;
+  overflow: hidden;
+}
+
+.admin-image-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Slot Drawer ────────────────────────────────────────────── */
+.drawer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .drawer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.canvas-section {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slot-input {
+  width: 140px !important;
+}
+
+.drawing-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  line-height: 1.5;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+}
+
+.drawing-canvas {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  cursor: crosshair;
+}
+
+.drawing-canvas.drawing-mode {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-ring);
+}
+
+.slots-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+.slots-panel-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-strong);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.slots-empty {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.slot-item-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.slot-status-dot.empty    { background: var(--slot-empty); }
+.slot-status-dot.occupied { background: var(--slot-occupied); }
+.slot-status-dot.reserved { background: var(--slot-reserved); }
+
+.slot-item-number {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.slot-item-points {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.slot-remove-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.slot-remove-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ─── Slot Manager ───────────────────────────────────────────── */
+.manager-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.manager-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.manager-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.manager-slot-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.manager-slot-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.manager-slot-card.empty {
+  border-top: 3px solid var(--slot-empty);
+}
+
+.manager-slot-card.occupied {
+  border-top: 3px solid var(--slot-occupied);
+}
+
+.manager-slot-card.reserved {
+  border-top: 3px solid var(--slot-reserved);
+}
+
+.msc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msc-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.msc-status-indicator.empty    { background: var(--slot-empty); }
+.msc-status-indicator.occupied { background: var(--slot-occupied); }
+.msc-status-indicator.reserved { background: var(--slot-reserved); }
+
+.msc-number {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-strong);
+  flex: 1;
+}
+
+.msc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msc-actions .btn {
+  width: 100%;
+}
+
+/* ─── Booking History ────────────────────────────────────────── */
+.bh-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .bh-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.bh-summary-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bh-summary-value {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.bh-summary-label {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.bh-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bh-table-wrapper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.bh-user-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bh-user-name {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.bh-user-email {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.bh-amount {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.bh-payment-id {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.bh-row-cancelled td {
+  opacity: 0.65;
+  background: #fafafa;
+}
+
+.bh-status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bh-cancelled-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
