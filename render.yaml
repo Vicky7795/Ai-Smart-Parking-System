@@ -2,6 +2,7 @@ services:
   - type: web
     name: smartpark-backend
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm install
     startCommand: npm start
@@ -34,6 +35,7 @@ services:
   - type: web
     name: smartpark-yolo
     runtime: python
+    plan: free
     rootDir: python-yolo
     buildCommand: pip install -r requirements.txt
     startCommand: python app.py
